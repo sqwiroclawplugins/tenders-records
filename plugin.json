@@ -1,0 +1,40 @@
+{
+  "name": "tenders-records",
+  "version": "0.1.0",
+  "description": "Tenders desk, writing: record a tender opportunity, judge it, and move it to preparing, submitted (the owner approves), won or lost.",
+  "repo": "github.com/sqwiroclawplugins/tenders-records",
+  "entry": "dist/index.mjs",
+  "build": {
+    "tool": "copy",
+    "entry": "src/index.mjs"
+  },
+  "platforms": [
+    "mac"
+  ],
+  "tools": [
+    {
+      "name": "greet",
+      "description": "Say hello to someone by name.",
+      "args": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Who to greet"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "readOnly": true,
+      "action": "plugin.tenders-records.greet"
+    }
+  ],
+  "permissions": {
+    "hosts": [],
+    "folders": [],
+    "store": []
+  }
+}
