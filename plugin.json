@@ -1,40 +1,68 @@
 {
+  "$schema": "../manifest.schema.json",
   "name": "tenders-records",
   "version": "0.1.0",
   "description": "Tenders desk, writing: record a tender opportunity, judge it, and move it to preparing, submitted (the owner approves), won or lost.",
   "repo": "github.com/sqwiroclawplugins/tenders-records",
   "entry": "dist/index.mjs",
-  "build": {
-    "tool": "copy",
-    "entry": "src/index.mjs"
-  },
-  "platforms": [
-    "mac"
-  ],
+  "build": { "tool": "copy", "entry": "src/index.mjs" },
+  "platforms": ["mac"],
   "tools": [
     {
-      "name": "greet",
-      "description": "Say hello to someone by name.",
+      "name": "add",
+      "description": "Record an opportunity found on one of the sources.",
       "args": {
         "type": "object",
         "properties": {
-          "name": {
-            "type": "string",
-            "description": "Who to greet"
-          }
+          "country": { "type": "string", "description": "The country code, e.g. KE" },
+          "source": { "type": "string", "description": "The source id" },
+          "url": { "type": "string", "description": "Its page" },
+          "ref": { "type": "string", "description": "Its reference" },
+          "title": { "type": "string", "description": "Its title" },
+          "buyer": { "type": "string", "description": "Who buys" },
+          "deadline": { "type": "string", "description": "The deadline, ISO date and time" },
+          "value": { "type": "string", "description": "Optional: its value" },
+          "reservedFor": { "type": "string", "description": "Optional: a reserved scheme, e.g. AGPO" }
         },
-        "required": [
-          "name"
-        ],
         "additionalProperties": false
       },
-      "readOnly": true,
-      "action": "plugin.tenders-records.greet"
+      "readOnly": false,
+      "action": "plugin.tenders-records.add"
+    },
+    {
+      "name": "judge",
+      "description": "Judge an opportunity: each part \"N: one sentence\", N from 1 to 5.",
+      "args": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "The opportunity" },
+          "fit": { "type": "string", "description": "N: sentence" },
+          "eligibility": { "type": "string", "description": "N: sentence" },
+          "effort": { "type": "string", "description": "N: sentence" },
+          "value": { "type": "string", "description": "N: sentence" },
+          "deadlineRisk": { "type": "string", "description": "N: sentence" },
+          "chance": { "type": "string", "description": "N: sentence (chance to win)" }
+        },
+        "additionalProperties": false
+      },
+      "readOnly": false,
+      "action": "plugin.tenders-records.judge"
+    },
+    {
+      "name": "stage",
+      "description": "Move an opportunity: preparing (with the bidding entity), submitted (asks the owner), won or lost.",
+      "args": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "The opportunity" },
+          "stage": { "type": "string", "description": "preparing, submitted, won or lost" },
+          "bidder": { "type": "string", "description": "With preparing: the entity that bids, e.g. acme" }
+        },
+        "additionalProperties": false
+      },
+      "readOnly": false,
+      "action": "plugin.tenders-records.stage"
     }
   ],
-  "permissions": {
-    "hosts": [],
-    "folders": [],
-    "store": []
-  }
+  "permissions": { "hosts": [], "folders": [], "store": ["office:ask"] }
 }

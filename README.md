@@ -1,14 +1,57 @@
 # tenders-records
 
-Tenders desk, writing: record a tender opportunity, judge it, and move it to preparing, submitted (the owner approves), won or lost.
+A SqwiroClaw plugin for the tenders desk. It lets the tenders agent keep the record of a tender, one step at a time:
 
-TODO(plugin_repo): write this guide for people: what the plugin does and why, what it needs set, what it will not do, an example.
+- **`add`**: record an opportunity found on one of the sources of a country you opened. It checks the country, the source, the title,
+  the reference and the deadline, and records each opportunity once.
+- **`judge`**: judge it on six parts (fit, eligibility, effort, value, deadline risk, chance to win), each a score from 1 to 5 and one
+  sentence. A found opportunity becomes judged.
+- **`stage`**: move it to **preparing** (with the entity that bids), **submitted**, **won** or **lost**.
 
-The SqwiroClaw template plugin: one read-only tool, `tenders-records.greet`, that says hello. Copy this folder to start a plugin.
-The guide is `docs/plugins.md`, which SqwiroClaw serves at `/docs/plugins`.
+Reading what is recorded is the plugin `tenders-sources`.
 
-- **Supported platforms:** mac, as `plugin.json` lists them and where its tests ran.
-- **Permissions:** none: no hosts, no folders, no store scopes.
-- **Build:** `copy` (`plugin.json`'s `build`): `dist/index.mjs` is `src/index.mjs`, byte for byte (`cp src/index.mjs dist/index.mjs`). It
-  imports only Node's own modules, so nothing is installed at run time. See "Builds are deterministic" in docs/plugins.md.
-- **Test:** `node --test tests/`.
+## What stays in your hands
+
+- **A bid is marked submitted only by you.** `stage` to submitted only asks you, in the Sqwiro Claw app. Nothing changes until you
+  approve. This plugin cannot mark anything submitted.
+- **A reserved bid (for example AGPO) goes only under the entity the country's profile names, with a certificate in Documents that
+  lasts past the deadline.** SqwiroClaw refuses otherwise, and checks again when you approve.
+- **Each call waits for you at first.** A new plugin's write tools start as "approve": you see each one before it happens. Only you
+  change that rule.
+
+## Install it in SqwiroClaw
+
+Ask your agent to find it (`plugin_search`, "tenders") and install it (`plugin_install`). You get one approval card that shows its
+tools, what it may read and write, the release tag and Bernard's release approval line. Approve it and it is on.
+
+## What it needs
+
+- One permission: to **ask SqwiroClaw to record and move tender opportunities** (store scope `office:ask`). SqwiroClaw does each step
+  itself with the tenders tools' own checks, and only for the tenders agent during its own run.
+- Nothing is read by this plugin. No network address, no shared folder and no secret. Which countries are open, their sources and their
+  reserved schemes are SqwiroClaw's own settings, never this plugin's.
+
+## What it will not do
+
+- Reach the internet or any other host.
+- Mark a bid submitted, change a grant, delete anything, or move an opportunity backwards (never back from submitted, won or lost).
+- Read your tasks, notes, knowledge or the contents of a document.
+
+## An example
+
+The tenders agent finds a tender and calls `tenders-records.add` with its country, source, reference, title, buyer and deadline. It
+answers: `Recorded an opportunity: Water pumps (opp-1b2c3d4e), deadline 1 Jun 2030, 09:00`.
+
+## Migration notes
+
+The plugin's asks also follow your 'Find, judge and stage tenders' rule: set it to Free, as well as the plugin's own rule, for the plugin to record and stage tenders. Marking one submitted is always your approval.
+
+Both rules apply and the stricter wins, so the plugin never does more than the tenders agent's own tools.
+
+## Supported platforms
+
+mac (its tests ran on a Mac). Plugins in a business's cell are a later version, once this has run there.
+
+## Version 0.1.0, not yet released
+
+The scope `office:ask` is being added to SqwiroClaw (card AIA-217, built, in review). Until it is released, this plugin cannot be installed or released.
