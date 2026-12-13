@@ -1,12 +1,12 @@
 {
   "$schema": "../manifest.schema.json",
   "name": "tenders-records",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tenders desk, writing: record a tender opportunity, judge it, and move it to preparing, submitted (the owner approves), won or lost.",
   "repo": "github.com/sqwiroclawplugins/tenders-records",
   "entry": "dist/index.mjs",
   "build": { "tool": "copy", "entry": "src/index.mjs" },
-  "platforms": ["mac"],
+  "platforms": ["mac", "cell"],
   "tools": [
     {
       "name": "add",

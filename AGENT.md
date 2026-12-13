@@ -50,7 +50,7 @@ The build is `copy`: `cp src/index.mjs dist/index.mjs`, then run the tests. Keep
 
 ## Platforms its tests ran on
 
-mac (Node 22 and later on macOS). Not yet run in a cell's plugin container; `cell` is added to `platforms` only after it has.
+mac (Node 22 and later on macOS): `node --test tests/`. `cell` is listed from 0.2.0 BEFORE its first run in a cell's plugin container, so that a dev cell can install it at all (SqwiroClaw refuses a plugin that does not list its platform). That first cell run follows the release; if it finds a problem the fix is 0.2.1. Do not read `cell` here as already verified.
 
 ## What an agent must never do with it
 

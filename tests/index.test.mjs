@@ -146,3 +146,13 @@ test('a refused ask for want of the scope, and an unknown tool, are error result
   assert.equal((await s.tool('nope')).ok, false)
   s.stop()
 })
+
+test('it lists mac and cell, builds with copy (the only build a cell installs), and answers initialize with the manifest’s own version', async () => {
+  assert.deepEqual(manifest.platforms, ['mac', 'cell'])
+  assert.equal(manifest.build.tool, 'copy')
+  const s = start(settled)
+  const { result } = await s.call('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '0' } })
+  assert.equal(result.serverInfo.name, manifest.name)
+  assert.equal(result.serverInfo.version, manifest.version)
+  s.stop()
+})

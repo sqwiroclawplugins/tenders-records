@@ -6,7 +6,7 @@
 import { createInterface } from 'node:readline'
 
 const NAME = 'tenders-records'
-const VERSION = '0.1.0'
+const VERSION = '0.2.0'
 const STORE_TIMEOUT_MS = 20_000
 const str = (v, max = 500) => (typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '').slice(0, max)
 const arg = (description) => ({ type: 'string', description })
